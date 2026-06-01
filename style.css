@@ -1,0 +1,235 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Georgia, serif;
+    position:relative;
+
+    background-image:url("img/estadio.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.35);
+    z-index:-1;
+}
+
+/* Carta */
+
+.letter-container{
+    width:90%;
+    max-width:850px;
+    margin:50px auto;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#EAF8FF;
+    font-size:3rem;
+    margin-bottom:20px;
+    text-shadow:0 0 15px white;
+}
+
+.letter{
+    background:#f7eedb;
+    border:12px solid #d7b37a;
+    border-radius:10px;
+    padding:50px;
+    box-shadow:
+    0 0 40px rgba(0,0,0,.6),
+    0 0 80px rgba(255,255,255,.15);
+
+    opacity:0;
+    transform:translateY(50px);
+    transition:1.5s;
+}
+
+.letter.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.letter p{
+    font-size:1.25rem;
+    line-height:2;
+    margin-bottom:20px;
+}
+
+.love{
+    font-size:2rem !important;
+    color:#0b2d6b;
+    font-weight:bold;
+}
+
+/* Fotos */
+
+.photo{
+    position:fixed;
+    width:320px;
+    background:white;
+    padding:10px 10px 25px;
+    box-shadow:0 0 25px rgba(0,0,0,.5);
+    z-index:3;
+    cursor:pointer;
+}
+
+.photo img{
+    width:100%;
+    display:block;
+}
+
+.photo1{
+    top:40px;
+    left:20px;
+    transform:rotate(-8deg);
+    animation:float 4s ease-in-out infinite;
+}
+
+.photo2{
+    top:70px;
+    right:20px;
+    transform:rotate(8deg);
+    animation:float 5s ease-in-out infinite;
+}
+
+.photo3{
+    bottom:20px;
+    right:40px;
+    transform:rotate(-6deg);
+    animation:float 6s ease-in-out infinite;
+}
+
+.photo4{
+    bottom:20px;
+    left:40px;
+    transform:rotate(6deg);
+    animation:float 5.5s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* Balones */
+
+.ball{
+    position:fixed;
+    font-size:60px;
+    opacity:.8;
+    z-index:1;
+}
+
+.ball1{top:10%;animation:move1 15s linear infinite;}
+.ball2{top:20%;animation:move2 18s linear infinite;}
+.ball3{top:30%;animation:move3 20s linear infinite;}
+.ball4{top:40%;animation:move4 22s linear infinite;}
+.ball5{top:50%;animation:move5 17s linear infinite;}
+.ball6{top:60%;animation:move6 16s linear infinite;}
+.ball7{top:70%;animation:move7 24s linear infinite;}
+.ball8{top:80%;animation:move8 18s linear infinite;}
+.ball9{top:90%;animation:move9 20s linear infinite;}
+.ball10{top:35%;animation:move10 26s linear infinite;}
+
+@keyframes move1{
+    from{left:-100px;transform:rotate(0deg);}
+    to{left:110%;transform:rotate(720deg);}
+}
+
+@keyframes move2{
+    from{right:-100px;transform:rotate(0deg);}
+    to{right:110%;transform:rotate(-720deg);}
+}
+
+@keyframes move3{
+    from{left:-100px;transform:rotate(0deg);}
+    to{left:110%;transform:rotate(1080deg);}
+}
+
+@keyframes move4{
+    from{right:-100px;transform:rotate(0deg);}
+    to{right:110%;transform:rotate(-1080deg);}
+}
+
+@keyframes move5{
+    from{left:-100px;transform:rotate(0deg);}
+    to{left:110%;transform:rotate(720deg);}
+}
+
+@keyframes move6{
+    from{left:-100px;transform:rotate(0deg);}
+    to{left:110%;transform:rotate(1440deg);}
+}
+
+@keyframes move7{
+    from{right:-100px;transform:rotate(0deg);}
+    to{right:110%;transform:rotate(-1440deg);}
+}
+
+@keyframes move8{
+    from{left:-100px;transform:rotate(0deg);}
+    to{left:110%;transform:rotate(1080deg);}
+}
+
+@keyframes move9{
+    from{right:-100px;transform:rotate(0deg);}
+    to{right:110%;transform:rotate(-1080deg);}
+}
+
+@keyframes move10{
+    from{left:-100px;transform:rotate(0deg);}
+    to{left:110%;transform:rotate(1800deg);}
+}
+
+/* Corazones */
+
+.heart{
+    position:fixed;
+    color:#87CEEB;
+    pointer-events:none;
+    animation:heartFall linear forwards;
+}
+
+@keyframes heartFall{
+    from{
+        transform:translateY(-20px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+    .photo{
+        width:150px;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+
+    .letter{
+        padding:25px;
+    }
+
+    .letter p{
+        font-size:1rem;
+    }
+}
